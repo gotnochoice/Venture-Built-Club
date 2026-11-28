@@ -188,8 +188,8 @@
   <div class="notice-card">
     <div class="notice-title">Before you apply</div>
     <p>This is for former exco members, student leaders with a real track record, people genuinely pulled toward the startup or VC world, not just curious about it. You don't need startup experience. You need to have led something before, and want to build something bigger now.</p>
-    <p>Only two roles are open right now: Head of Growth and Community Builder Head. Tell us honestly which one fits you and why.</p>
-    <p>Applying for Head of Growth or Community Builder Head? We'll ask for real numbers from things you've grown before.</p>
+    <p>Only three roles are open right now: Head of Growth, Community Builder Head, and Head of Hub. Tell us honestly which one fits you and why.</p>
+    <p>Applying for Head of Growth or Community Builder Head? We'll ask for real numbers from things you've grown before. Applying for Head of Hub? We'll ask about the technical systems you've built or maintained.</p>
   </div>
 
   <div id="formWrap">
@@ -259,6 +259,13 @@
             <label for="role-community">
               <span class="role-title">Community Builder Head</span>
               <span class="role-desc">Growing the community, getting students into the Hub, and keeping WhatsApp active.</span>
+            </label>
+          </div>
+          <div class="role-option">
+            <input type="radio" name="role" id="role-hub" value="Head of Hub">
+            <label for="role-hub">
+              <span class="role-title">Head of Hub</span>
+              <span class="role-desc">Own eHub end-to-end: backend, frontend, and the volunteers who help build it.</span>
             </label>
           </div>
         </div>
@@ -348,6 +355,14 @@
       q2: '2. Why this role specifically? What about how you work fits what it needs?',
       q3: '3. How would you grow usage of the Venture Built Hub? What would you do in your first month?',
       q4: '4. How would you keep a student WhatsApp community active and engaged? Give an example of something that worked for you.',
+      q4required: true,
+    },
+    'Head of Hub': {
+      q1: '1. Tell us about a technical project or system you have built or maintained: what was it, what did you build (frontend, backend, or both), how many users or team members relied on it, over what period, and what tools or stack did you use?',
+      q1hint: 'Real details help. Recommended 100–300 words',
+      q2: '2. Why this role specifically? What about how you work fits what it needs?',
+      q3: '3. How would you improve and maintain the Venture Built Hub (eHub)? What would you do in your first month?',
+      q4: '4. This role also means finding and managing the volunteers who help build the Hub. How would you recruit, onboard, and keep technical volunteers engaged and contributing?',
       q4required: true,
     },
   };

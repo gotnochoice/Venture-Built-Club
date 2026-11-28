@@ -5,18 +5,21 @@ const { v4: uuidv4 } = require('uuid');
 
 // Roles currently open for applications. Keep in sync with /apply-team and /join-team.
 // An empty list closes applications on the server too.
-const VALID_ROLES = ['Head of Growth', 'Community Builder Head'];
+const VALID_ROLES = ['Head of Growth', 'Community Builder Head', 'Head of Hub'];
 
 const COMMUNITY_ROLE = 'Community Builder Head';
 const GROWTH_ROLE = 'Head of Growth';
-// Both open roles have a fourth, required question (stored in additional_info).
+const HUB_ROLE = 'Head of Hub';
+// All three open roles have a fourth, required question (stored in additional_info).
 const FOURTH_REQUIRED = {
   [GROWTH_ROLE]: 'Please answer how you would fill the Summit',
   [COMMUNITY_ROLE]: 'Please answer how you would keep the WhatsApp community active',
+  [HUB_ROLE]: 'Please answer how you would recruit and manage technical volunteers',
 };
 const LABELS = {
   [GROWTH_ROLE]: ['Grown or Promoted (what, size, people brought in, period)', 'Plan to Grow Venture Built (first month)', 'Plan to Fill the Summit'],
   [COMMUNITY_ROLE]: ['Community Built or Grown (platform, size, people added, period)', 'Plan to Grow Hub Usage (first month)', 'Keeping WhatsApp Active'],
+  [HUB_ROLE]: ['Technical Systems Built or Maintained (what, stack, scale, period)', 'Plan to Improve the Hub (first month)', 'Plan to Recruit and Manage Volunteers'],
 };
 const DEFAULT_LABELS = ['Led Before', 'First Month Plan', 'Additional Info'];
 
