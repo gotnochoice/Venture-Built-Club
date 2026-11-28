@@ -172,6 +172,19 @@ CREATE TABLE applications (
 
   stage VARCHAR(50) DEFAULT 'applied', -- applied, interview, accepted, rejected
   internal_notes TEXT,
+
+  -- Score Sheet: four 1-5 criteria an admin fills in while reviewing.
+  -- Nullable - unscored applicants just show as "-" until someone scores them.
+  score_idea SMALLINT CHECK (score_idea BETWEEN 1 AND 5),
+  score_conviction SMALLINT CHECK (score_conviction BETWEEN 1 AND 5),
+  score_commitment SMALLINT CHECK (score_commitment BETWEEN 1 AND 5),
+  score_builder SMALLINT CHECK (score_builder BETWEEN 1 AND 5),
+  score_notes TEXT,
+
+  -- Decision: is this applicant going to the cohort? NULL = undecided, true = yes, false = no.
+  -- Independent of scoring, so you can decide even if you never score.
+  cohort_pick BOOLEAN,
+
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
@@ -211,7 +224,7 @@ CREATE TABLE team_applications (
   referred_by VARCHAR(255),
   linkedin_url VARCHAR(500),
 
-  role VARCHAR(50) NOT NULL, -- Head of Programs, Head of Talent, Head of Growth, Head of Finance/Operations
+  role VARCHAR(50) NOT NULL, -- e.g. Head of Growth, Community Builder Head (earlier rounds: Programs, Talent, Finance/Operations)
   led_before TEXT NOT NULL,
   why_role TEXT NOT NULL,
   first_month_plan TEXT NOT NULL,
@@ -246,6 +259,29 @@ CREATE TABLE mentor_applications (
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- Club Applications (year-round, OAU students - separate from the
+-- selective Cohort application above: a short form, reviewed within
+-- a week per the Cohort/Club/Community strategy doc)
+CREATE TABLE IF NOT EXISTS club_applications (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  full_name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL,
+  phone VARCHAR(50) NOT NULL,
+  department VARCHAR(255) NOT NULL,
+  level VARCHAR(50) NOT NULL, -- 100L, 200L, 300L, 400L, 500L, Masters, PhD
+  group_fit VARCHAR(50) NOT NULL, -- builder, problem_spotter, business_owner, technical, curious
+  focus TEXT NOT NULL, -- the problem they care about, or what they're building
+  why TEXT NOT NULL,
+  followed_socials BOOLEAN DEFAULT false,
+
+  stage VARCHAR(50) DEFAULT 'applied', -- applied, interview, accepted, rejected
+  internal_notes TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_club_applications_stage ON club_applications(stage);
+CREATE INDEX IF NOT EXISTS idx_club_applications_email ON club_applications(email);
 
 -- Create indexes for performance
 CREATE INDEX idx_users_email ON users(email);
