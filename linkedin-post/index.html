@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cohort 1 LinkedIn Banner | Venture Built</title>
+<meta name="description" content="Selected for Venture Built Club Cohort 1? Make your announcement banner and caption for LinkedIn.">
+<meta property="og:title" content="Make your Venture Built Club Cohort 1 banner">
+<meta property="og:description" content="Upload your photo, add your name and what you're building, and download a banner for LinkedIn.">
+<meta property="og:url" content="https://venturebuiltclub.com/linkedin-post">
+<meta name="theme-color" content="#020403">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16.png">
+<link rel="apple-touch-icon" href="/images/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: proud, energetic, student-founder; Venture Built's own poster voice
+   IDEA: the club's poster press: each member pulls their own on-brand announcement print
+   PICTURE: the live 4:5 banner, large, with three template prints to choose from
+   COLOUR and TYPE: VBC forest + near-black, spring green #20F897, emerald #00BC7F, mint #7FEBBA, mint wash #E0FCEE; Archivo (wide, italic heavy) + Montserrat
+   LAYOUT: logo and headline over a glowing horizon, preview left, steps right; preview first on phones */
+:root{--night:#020403;--forest:#013821;--deep:#03291a;--spring:#20f897;--emerald:#00bc7f;--mint:#7febba;--wash:#e0fcee;--ink:#e9fff4;--mute:#9cc9b2;--line:#1d4434;--card:#06170f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+.hero{position:relative;padding:28px max(5vw,16px) 120px;background:linear-gradient(to bottom,transparent 55%,var(--night) 100%),radial-gradient(120% 90% at 85% 120%,#0a5a37 0%,rgba(1,56,33,.55) 35%,transparent 65%),radial-gradient(60% 60% at 0% 0%,#0c2c1f,transparent 70%),var(--night);overflow:hidden}
+.hero svg.arcs{position:absolute;left:0;right:0;bottom:0;width:100%;height:160px;pointer-events:none}
+.hero img{height:44px;width:auto;display:block}
+.hero h1{font-family:Archivo,sans-serif;font-weight:500;font-size:clamp(34px,5.4vw,60px);line-height:1.02;letter-spacing:-.02em;margin:38px 0 14px;max-width:16ch}
+.hero h1 em{display:block;font-style:italic;font-weight:900;font-stretch:112%;color:var(--spring);letter-spacing:-.03em}
+.hero p{margin:0;max-width:56ch;color:var(--mute);font-size:17px}
+.wrap{max-width:1240px;margin:-70px auto 0;padding:0 max(5vw,16px) 64px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start;position:relative}
+.stage{position:sticky;top:16px}
+.frame{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px;box-shadow:0 30px 80px -40px rgba(32,248,151,.35)}
+#cv{display:block;width:100%;height:auto;border-radius:12px;touch-action:none;cursor:grab;background:#000}
+#cv.drag{cursor:grabbing}
+.zoom{display:flex;align-items:center;gap:12px;margin:12px 6px 0;font-size:14px;color:var(--mute)}
+.zoom input{flex:1;accent-color:var(--spring)}
+.hint{font-size:13px;color:var(--mute);margin:8px 6px 2px}
+form{display:grid;gap:22px;padding-top:12px}
+.step{display:grid;gap:10px}
+.step h2{font-family:Archivo,sans-serif;font-size:20px;font-weight:700;margin:0;display:flex;gap:10px;align-items:baseline}
+.step h2 span{font-size:14px;font-weight:600;color:var(--night);background:var(--spring);border-radius:999px;width:26px;height:26px;display:inline-grid;place-items:center;flex:none;transform:translateY(-2px)}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+label small{font-weight:400;color:var(--mute);font-size:13px}
+input[type=text],textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:46px;width:100%}
+input::placeholder{color:#5f8a75}
+textarea{min-height:190px;resize:vertical;line-height:1.5}
+:focus-visible{outline:3px solid var(--spring);outline-offset:2px}
+.drop{display:flex;align-items:center;gap:14px;border:1.5px dashed #2c6a50;border-radius:14px;padding:14px;cursor:pointer;background:var(--card);font-weight:400}
+.drop.on,.drop:hover{border-color:var(--spring)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.thumb{width:60px;height:60px;border-radius:12px;background:#0d3324 center/cover no-repeat;flex:none;display:grid;place-items:center;color:var(--spring);font-size:28px;font-weight:300}
+.drop b{display:block;font-weight:700}.drop span{font-size:13px;color:var(--mute)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg button{font:inherit;font-weight:600;font-size:15px;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-align:left;padding:8px 14px;display:grid}
+.seg button small{font-weight:400;font-size:12.5px;color:var(--mute)}
+.seg button[aria-pressed=true]{border-color:var(--spring);box-shadow:0 0 0 4px rgba(32,248,151,.15)}
+.go{font-family:Archivo,sans-serif;font-weight:800;font-stretch:115%;font-size:19px;min-height:58px;border:0;border-radius:999px;background:var(--spring);color:var(--night);cursor:pointer;box-shadow:0 10px 40px -10px rgba(32,248,151,.6)}
+.go:hover{filter:brightness(1.05)}
+.ghost{font:inherit;font-size:14px;font-weight:600;min-height:40px;padding:6px 16px;border-radius:999px;border:1px solid #2c6a50;background:transparent;color:var(--ink);cursor:pointer}
+.msg{font-size:14px;color:var(--mint);min-height:1.2em;margin:-8px 0 0}
+#out{display:none;margin-top:12px}#out p{font-size:14px;color:var(--mint);margin:0 4px 8px}#out img{width:100%;border-radius:10px}
+.caphead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+details{border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--mute);min-height:30px}
+details label{margin-top:10px}
+@media(max-width:880px){.wrap{grid-template-columns:minmax(0,1fr)}.stage{position:static}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <a href="/" aria-label="Venture Built Club home"><img src="/images/linkedin-post/logo-white.png" alt="Venture Built Club"></a>
+  <h1>Tell the world you made it<em>into Cohort 1</em></h1>
+  <p>Add your photo, your name and what you're building. Choose your role, download your banner and post it on LinkedIn with the caption below.</p>
+  <svg class="arcs" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true">
+    <defs><filter id="gl"><feGaussianBlur stdDeviation="4"/></filter></defs>
+    <path d="M-50 150 Q 600 20 1250 120" fill="none" stroke="#20f897" stroke-width="5" filter="url(#gl)" opacity=".7"/>
+    <path d="M-50 150 Q 600 20 1250 120" fill="none" stroke="#7febba" stroke-width="1.5"/>
+    <path d="M-50 170 Q 500 70 1250 60" fill="none" stroke="#20f897" stroke-width="1" opacity=".45"/>
+  </svg>
+</header>
+
+<main class="wrap">
+  <section class="stage" aria-label="Banner preview">
+    <div class="frame">
+      <canvas id="cv" width="1080" height="1350" aria-label="Banner preview. Drag to move your photo."></canvas>
+      <div class="zoom"><span>Zoom</span><input id="zoom" type="range" min="1" max="3" step="0.01" value="1" aria-label="Photo zoom"></div>
+      <p class="hint">Drag the photo to frame your face. A clear, well-lit headshot works best.</p>
+      <div id="out"><p>If the download didn't start, long-press (phone) or right-click (computer) the image below and save it.</p><img alt="Your finished banner"></div>
+    </div>
+  </section>
+
+  <form id="f" autocomplete="off">
+    <div class="step">
+      <h2><span>1</span>Your photo</h2>
+      <label class="drop" id="drop">
+        <div class="thumb" id="thumb">+</div>
+        <div><b>Upload a photo</b><span>Tap to choose, or drop an image here</span></div>
+        <input id="photo" type="file" accept="image/*">
+      </label>
+    </div>
+
+    <div class="step">
+      <h2><span>2</span>About you</h2>
+      <label>Full name<input id="name" type="text" placeholder="e.g. Adaeze Okonkwo" maxlength="40"></label>
+      <label>What you're building <small>Optional. Your startup or project name.</small><input id="startup" type="text" placeholder="e.g. FarmLink" maxlength="32"></label>
+    </div>
+
+    <div class="step">
+      <h2><span>3</span>Your role</h2>
+      <div class="seg" id="role">
+        <button type="button" data-r="founder" aria-pressed="true">Founder<small>You started it</small></button>
+        <button type="button" data-r="co" aria-pressed="false">Co-founder<small>You're building it with others</small></button>
+      </div>
+      <p class="hint" style="margin:0">Your role badge shows on the banner once you add what you're building.</p>
+    </div>
+
+    <button class="go" type="submit">Download my banner</button>
+    <p class="msg" id="msg" role="status"></p>
+
+    <div class="step">
+      <div class="caphead"><h2 style="font-size:17px">Your LinkedIn caption</h2><button type="button" class="ghost" id="copy">Copy</button></div>
+      <textarea id="cap" aria-label="LinkedIn caption"></textarea>
+    </div>
+
+    <details>
+      <summary>More options</summary>
+      <label>Cohort name<input id="cohort" type="text" value="Cohort 1" maxlength="20"></label>
+    </details>
+  </form>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const C={night:'#020403',forest:'#013821',deep:'#034329',spring:'#20f897',emerald:'#00bc7f',mint:'#7febba',wash:'#e0fcee',ink:'#06291a'};
+const W=1080,H=1350;
+const st={img:null,zoom:1,fx:0,fy:0,tpl:0,src:null,role:'founder'};
+const logos={};
+function loadImg(src){return new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src})}
+function readFile(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f)})}
+
+const AFRICA=[[.12,.08],[.22,.02],[.38,0],[.47,.05],[.58,.04],[.68,.09],[.73,.2],[.79,.31],[.86,.4],[.99,.41],[.93,.52],[.85,.6],[.8,.7],[.78,.79],[.7,.86],[.62,.96],[.54,1],[.48,.95],[.45,.84],[.43,.7],[.41,.59],[.36,.51],[.29,.48],[.19,.47],[.1,.42],[.03,.34],[0,.26],[.04,.16]];
+
+const F={
+  arch:(x,s,w)=>`${w} ${s}px Archivo`,
+};
+function font(x,w,size,{italic=false,stretch='normal',fam='Archivo'}={}){
+  x.font=`${italic?'italic ':''}${w} ${size}px ${fam}`;
+  try{x.fontStretch=stretch}catch(e){}
+}
+function fit(x,t,max,size,opt,w){font(x,w,size,opt);while(x.measureText(t).width>max&&size>16){size-=2;font(x,w,size,opt)}return size}
+function rr(x,X,Y,w,h,r){x.beginPath();x.roundRect?x.roundRect(X,Y,w,h,r):x.rect(X,Y,w,h)}
+function wrap(x,t,max){const words=t.split(' ');const lines=[];let cur='';for(const w of words){const n=cur?cur+' '+w:w;if(x.measureText(n).width>max&&cur){lines.push(cur);cur=w}else cur=n}if(cur)lines.push(cur);return lines}
+
+// photo: cover-fit into box, clipped by current path
+function photo(x,box,ph){
+  if(!st.img){
+    const g=x.createLinearGradient(box.x,box.y,box.x,box.y+box.h);g.addColorStop(0,ph[0]);g.addColorStop(1,ph[1]);
+    x.fillStyle=g;x.fillRect(box.x,box.y,box.w,box.h);
+    const cx=box.x+box.w/2,cy=box.y+box.h*.42,r=Math.min(box.w,box.h)*.17;
+    x.fillStyle=ph[2];x.beginPath();x.arc(cx,cy,r,0,7);x.fill();
+    x.beginPath();x.ellipse(cx,box.y+box.h*.98,r*2.1,r*1.9,0,Math.PI,0);x.fill();
+    return;
+  }
+  const i=st.img,s=Math.max(box.w/i.width,box.h/i.height)*st.zoom,dw=i.width*s,dh=i.height*s;
+  const mx=(dw-box.w)/2,my=(dh-box.h)/2;
+  x.drawImage(i,box.x+(box.w-dw)/2+st.fx*mx,box.y+(box.h-dh)/2+st.fy*my,dw,dh);
+}
+function figure(x,X,Y,s,rot,col){
+  x.save();x.translate(X,Y);x.rotate(rot);x.fillStyle=col;
+  x.beginPath();x.arc(s*.08,-s*.55,s*.16,0,7);x.fill();
+  x.beginPath();x.moveTo(-s*.55,-s*.35);x.lineTo(-s*.02,s*.55);x.lineTo(s*.62,-s*.2);x.lineTo(s*.02,s*.18);x.closePath();x.fill();
+  x.restore();
+}
+function africa(x,X,Y,w,col,lw){
+  const h=w*1.08;x.beginPath();AFRICA.forEach(([a,b],k)=>{const px=X+a*w,py=Y+b*h;k?x.lineTo(px,py):x.moveTo(px,py)});x.closePath();
+  x.lineJoin='round';x.strokeStyle=col;x.lineWidth=lw;x.shadowColor=col;x.shadowBlur=24;x.stroke();x.shadowBlur=0;
+}
+function burst(x,cx,cy,ro,ri,n,rot){
+  x.beginPath();for(let k=0;k<n*2;k++){const r=k%2?ri:ro,a=rot+k*Math.PI/n;const px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;k?x.lineTo(px,py):x.moveTo(px,py)}x.closePath();
+}
+function data(){
+  const n=$('name').value.trim(),s=$('startup').value.trim(),c=$('cohort').value.trim()||'Cohort 1';
+  return{name:n||'Your Name',startup:s,cohort:c,role:st.role,first:(n||'Your Name').split(/\s+/)[0],rest:(n||'Your Name').split(/\s+/).slice(1).join(' ')};
+}
+
+const TPL=[{
+  name:'Burst',
+  box:{x:220,y:250,w:640,h:640},
+  draw(x,d){
+    // light mint ground
+    x.fillStyle=C.wash;x.fillRect(0,0,W,H);
+    let g=x.createRadialGradient(W/2,560,0,W/2,560,760);g.addColorStop(0,'rgba(255,255,255,.95)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.save();x.strokeStyle='rgba(0,188,127,.07)';x.lineWidth=18;for(let k=-H;k<W+H;k+=64){x.beginPath();x.moveTo(k,0);x.lineTo(k+H,H);x.stroke()}x.restore();
+    const iw=560,ih=iw*logos.iconG.height/logos.iconG.width;x.globalAlpha=.09;x.drawImage(logos.iconG,W-iw+120,H-ih-10,iw,ih);x.globalAlpha=1;
+    x.drawImage(logos.color,80,78,220,220*logos.color.height/logos.color.width);
+    // burst + photo
+    const cx=W/2,cy=570;
+    burst(x,cx+18,cy+20,345,305,22,.1);x.fillStyle=C.deep;x.fill();
+    burst(x,cx,cy,345,305,22,.1);x.fillStyle=C.spring;x.fill();
+    x.save();burst(x,cx,cy,318,282,22,.1);x.clip();photo(x,this.box,['#c9f7e0','#9eeccb','#f3fff9']);x.restore();
+    figure(x,150,330,64,-.35,C.emerald);figure(x,112,430,40,-.9,C.spring);
+    // cohort sticker
+    x.save();x.translate(W-168,200);x.rotate(.12);
+    x.fillStyle=C.emerald;x.beginPath();x.arc(10,10,104,0,7);x.fill();
+    x.fillStyle=C.forest;x.beginPath();x.arc(0,0,104,0,7);x.fill();
+    x.textAlign='center';
+    const parts=d.cohort.split(/\s+/);const last=parts.length>1?parts.pop():'';
+    x.fillStyle=C.mint;fit(x,parts.join(' '),170,34,{fam:'Montserrat'},700);x.fillText(parts.join(' '),0,last?-14:12);
+    if(last){x.fillStyle=C.spring;fit(x,last,150,80,{stretch:'expanded'},900);x.fillText(last,0,58)}
+    x.restore();x.textAlign='left';
+    // ribbon
+    const ry=990,rh=160,rx=80,rw=W-160,n=36;
+    x.fillStyle=C.deep;x.beginPath();x.moveTo(rx+14,ry+14);x.lineTo(rx+rw+14,ry+14);x.lineTo(rx+rw-n+14,ry+rh/2+14);x.lineTo(rx+rw+14,ry+rh+14);x.lineTo(rx+14,ry+rh+14);x.lineTo(rx+n+14,ry+rh/2+14);x.closePath();x.fill();
+    x.fillStyle=C.forest;x.beginPath();x.moveTo(rx,ry);x.lineTo(rx+rw,ry);x.lineTo(rx+rw-n,ry+rh/2);x.lineTo(rx+rw,ry+rh);x.lineTo(rx,ry+rh);x.lineTo(rx+n,ry+rh/2);x.closePath();x.fill();
+    x.textAlign='center';x.fillStyle='#fff';fit(x,d.name,rw-170,66,{stretch:'semi-expanded'},800);x.fillText(d.name,W/2,ry+84);
+    font(x,500,30,{fam:'Montserrat'});
+    if(d.startup){
+      const a='I am building ',b=d.startup;x.font='500 30px Montserrat';const wa=x.measureText(a).width;x.font='700 30px Montserrat';const wb=x.measureText(b).width;
+      const sc=Math.min(1,(rw-170)/(wa+wb));x.save();x.translate(W/2-(wa+wb)*sc/2,ry+130);x.scale(sc,sc);x.textAlign='left';
+      x.font='500 30px Montserrat';x.fillStyle=C.mint;x.fillText(a,0,0);x.font='700 30px Montserrat';x.fillStyle=C.spring;x.fillText(b,wa,0);x.restore();
+    }else{x.fillStyle=C.mint;x.fillText('Student builder',W/2,ry+130)}
+    // role badge on the ribbon edge
+    if(d.startup){
+      const label=d.role==='co'?'Co-founder':'Founder';font(x,800,34,{stretch:'semi-expanded'});
+      const bw=x.measureText(label).width+104,bx=W/2-bw/2,by=ry-38;
+      x.fillStyle=C.deep;rr(x,bx+6,by+6,bw,68,34);x.fill();
+      x.fillStyle=C.spring;rr(x,bx,by,bw,68,34);x.fill();
+      x.lineWidth=3;x.strokeStyle=C.forest;rr(x,bx,by,bw,68,34);x.stroke();
+      figure(x,bx+42,by+38,34,-.2,C.forest);
+      if(d.role==='co')figure(x,bx+24,by+44,24,-.5,C.deep);
+      x.textAlign='left';x.fillStyle=C.forest;x.fillText(label,bx+70,by+46);
+    }
+    x.textAlign='center';
+    font(x,600,30,{fam:'Montserrat'});x.fillStyle=C.forest;x.fillText('Selected for Venture Built Club',W/2,1232);
+    font(x,500,24,{fam:'Montserrat'});x.fillStyle='#2f7a57';x.fillText('venturebuiltclub.com',W/2,1278);
+    x.textAlign='left';
+  }
+}];
+
+const cv=$('cv'),cx=cv.getContext('2d');
+function render(x,t,scale){x.setTransform(scale,0,0,scale,0,0);x.clearRect(0,0,W,H);TPL[t].draw(x,data());x.setTransform(1,0,0,1,0,0)}
+let raf=0;
+function draw(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!logos.iconG)return;render(cx,0,1);caption()})}
+
+let capTouched=false;
+function caption(){
+  if(capTouched)return;const d=data();
+  $('cap').value=`I'm excited to share that I've been selected for ${d.cohort} of Venture Built Club!${d.startup?(d.role==='co'?` I'll be building ${d.startup} with my co-founding team through the programme.`:` I'll be building ${d.startup} through the programme.`):''}
+
+Over the next 12 weeks, I'll be learning and building alongside an exceptional group of student founders from across Africa, with masterclasses, webinars and a community that takes building seriously.
+
+Grateful for the opportunity and ready to get to work. Let's build.
+
+#VentureBuilt #VentureBuiltClub #StudentFounders #BuildBeyond`;
+}
+
+async function setPhoto(f){
+  if(!f||!f.type.startsWith('image/')){$('msg').textContent='That file is not an image. Choose a JPG or PNG.';return}
+  const src=await readFile(f);st.img=await loadImg(src);st.zoom=1;st.fx=0;st.fy=0;$('zoom').value=1;
+  const t=$('thumb');t.style.backgroundImage=`url("${src}")`;t.textContent='';$('msg').textContent='';draw();
+}
+$('photo').addEventListener('change',e=>setPhoto(e.target.files[0]));
+const dz=$('drop');
+['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('on')}));
+['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('on')}));
+dz.addEventListener('drop',e=>setPhoto(e.dataTransfer.files[0]));
+
+// drag to pan, stored as fraction of overflow so it carries between templates
+let drag=null;
+function overflow(){const b=TPL[st.tpl].box,i=st.img,s=Math.max(b.w/i.width,b.h/i.height)*st.zoom;return[(i.width*s-b.w)/2,(i.height*s-b.h)/2]}
+cv.addEventListener('pointerdown',e=>{if(!st.img)return;drag={x:e.clientX,y:e.clientY,fx:st.fx,fy:st.fy};cv.setPointerCapture(e.pointerId);cv.classList.add('drag')});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const k=cv.width/cv.clientWidth,[mx,my]=overflow();
+  st.fx=mx>0?Math.max(-1,Math.min(1,drag.fx+(e.clientX-drag.x)*k/mx)):0;st.fy=my>0?Math.max(-1,Math.min(1,drag.fy+(e.clientY-drag.y)*k/my)):0;draw()});
+const end=()=>{drag=null;cv.classList.remove('drag')};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+$('zoom').addEventListener('input',e=>{st.zoom=+e.target.value;draw()});
+
+$('role').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.role=b.dataset.r;[...$('role').children].forEach(c=>c.setAttribute('aria-pressed',c===b));draw()});
+['name','startup','cohort'].forEach(id=>$(id).addEventListener('input',draw));
+$('cap').addEventListener('input',()=>{capTouched=true});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('cap').value);$('copy').textContent='Copied'}catch(e){$('cap').select();$('copy').textContent='Selected, press copy'}setTimeout(()=>$('copy').textContent='Copy',1800)});
+
+function fallback(){const o=$('out');o.querySelector('img').src=cv.toDataURL('image/png');o.style.display='block';o.scrollIntoView({behavior:'smooth',block:'nearest'})}
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!st.img){$('msg').textContent='Add your photo first.';return}
+  if(!$('name').value.trim()){$('msg').textContent='Add your name first.';$('name').focus();return}
+  const slug=$('name').value.trim().toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  cv.toBlob(blob=>{
+    if(!blob){fallback();return}
+    try{
+      const url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download=`vbc-${slug||'banner'}.png`;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),4000);
+      $('msg').textContent='Banner downloaded. Now post it with the caption below.';
+    }catch(err){fallback()}
+    // In-app browsers (LinkedIn, Instagram, WhatsApp) often ignore downloads, so also offer a long-press copy there
+    if(/FBAN|FBAV|Instagram|LinkedInApp|WhatsApp/i.test(navigator.userAgent))fallback();
+  },'image/png');
+});
+
+Promise.all([loadImg('/images/linkedin-post/logo-white.png'),loadImg('/images/linkedin-post/logo-color.png'),loadImg('/images/linkedin-post/icon-white.png')]).then(([a,b,c])=>{logos.white=a;logos.color=b;
+  const o=document.createElement('canvas');o.width=c.width;o.height=c.height;const ox=o.getContext('2d');ox.drawImage(c,0,0);ox.globalCompositeOperation='source-in';ox.fillStyle=C.emerald;ox.fillRect(0,0,o.width,o.height);logos.iconG=o;draw()});
+if(document.fonts){Promise.all(['500 74px Archivo','italic 900 156px Archivo','900 116px Archivo','800 70px Archivo','600 30px Montserrat','400 29px Montserrat','700 28px Montserrat'].map(f=>document.fonts.load(f))).then(draw).catch(()=>{});document.fonts.ready.then(draw)}
+}
+</script>
+</body>
+</html>
